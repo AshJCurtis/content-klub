@@ -837,6 +837,8 @@ function drawShoo(p){const hx=106+Math.round(Math.sin(p*16)*5);
   blob(R(hx,70,121-hx,3),hx,70,121,73,C.skinA,1);blob(R(117,68,8,6),117,68,125,74,C.dress,1);
   blob(E(hx,70,3.5,3.5),hx-4,66,hx+4,74,C.skinA,1);ctx.fillStyle='rgba(255,246,230,.85)';[[hx-8,66],[hx-9,71],[hx-8,76]].forEach(([x,y])=>ctx.fillRect(x,y,1,3))}
 function drawIntro(t){
+  /* the opening scene ends a few seconds after the choice; the regular scene (star, guests, waitress) starts from here */
+  if(intro.chosenAt!=null&&t>intro.chosenAt+3.2&&t>13.5){intro=null;t0=performance.now();visitSeen=replySeen=-1;return}
   let c=null;
   glassNudge=0;
   if(t<2.5)c={x:lerp(-30,58,t/2.5),y:172,pose:'walk',dir:1};
@@ -854,7 +856,6 @@ function drawIntro(t){
   else{const k=t-intro.chosenAt;if(k>3)return;x=lerp(269,360,k/3);walking=true}
   ctx.drawImage(walking?walkF(WAITERS):WAITERS[0],Math.round(x)-269+242,74+24-(walking?wbob():0));
   if(t>=ASK_AT&&!intro.asked){intro.asked=true;askChoice()}
-  if(intro.chosenAt!=null&&t>intro.chosenAt+3.2&&t>13.5){intro=null;t0=performance.now();visitSeen=replySeen=-1}
 }
 function draw(){
   ctx.imageSmoothingEnabled=false;
