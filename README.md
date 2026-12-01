@@ -61,6 +61,6 @@ You can still add or send back dishes after you order a set menu.
 
 ## How I made it
 
-I designed and wrote Content Klub. I used Claude, an AI tool, to build it and draw the pixel art, and to help draft some of the interface text.
+I designed and wrote Content Klub. I used Claude, an AI tool, to build it and draw the pixel art, and to help draft some of the interface text. I went through just over 100 versions to create this final version.
 
 Made by Ash Curtis.
