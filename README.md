@@ -1,6 +1,6 @@
 # Content Klub
 
-A content design tapas menu. Order a few dishes and leave with a project plan.
+If you're a stakeholder looking to involve a content designer in your project, but don't know where to start, we've got a table available for you.
 
 ![Two guests at a table in a pixel art tapas restaurant, with a cat sitting in the window](social-preview.png)
 
@@ -8,11 +8,29 @@ A content design tapas menu. Order a few dishes and leave with a project plan.
 
 ## What it is
 
-Content Klub helps stakeholders work out how a content designer could help with their project.
+Content Klub helps stakeholders work out how a content person could help with their project.
 
 It works like a tapas restaurant. Each dish is a content design technique, like journey mapping, key messaging or pair writing. You choose a few dishes, and the bill becomes a simple project plan.
 
-It's a conversation starter, not a tool to replace one. The plan is a good place to start talking to a content designer.
+It's a conversation starter, and not a tool to replace any existing workflow. The plan is a good place to start talking to a content designer. And hopefully it gives you some food for thought. Excuse the pun.
+
+## Why I made it
+
+One of the constant challenges I've found working in-house for an organisation is stakeholders aren't sure when to include a content person in their project. 
+
+And when they do, they aren't sure what we might be able to deliver for them.
+
+And by when.
+
+So this is a fun little tool based on an idea by my team leader Caitlin Pearce. She suggested content strategy is a bit like a tapas menu. We can choose a few techniques to use rather than everything in our arsenal.
+
+Add a few plates and see how long it might take us to make sure content is properly utilised in your project.
+
+Hopefully you find it interesting too.
+
+## AI
+
+The rest of this Readme is written by AI. you might find it useful, but it's not my voice.
 
 ## How it works
 
