@@ -644,9 +644,13 @@ const TABLE=mk(320,180,0,0,()=>{
   for(let y=82;y<124;y++)for(let x=98;x<222;x++){const ck=(Math.floor((x-98)/5)+Math.floor((y-82)/5))&1,front=y>=110;px(x,y,ck?(front?'#a8242c':'#c8323a'):(front?'#dcd2c0':'#f4ecdc'))}
   box(98,110,124,1,'#8a1c22');box(98,123,124,1,'#7a1820');for(let x=98;x<222;x+=10)box(x,111,1,12,'rgba(90,20,24,.25)');
   blob(E(160,92,5,2),155,90,165,94,C.brass,1);blob(R(158,80,4,11),158,80,162,91,C.white,1);px(159,79,'#2a140a');
-  [[121,C.skinA],[143,C.skinA],[177,C.skinB],[199,C.skinB]].forEach(([x,s])=>blob(E(x,84,3,2),x-3,82,x+3,86,s,1));
-  [[150,86],[170,86]].forEach(([x,y])=>blob(E(x,y,2.5,2),x-3,y-2,x+3,y+2,T('#5a1a24','#7a1a28','#9a2434','#c04a56'),1));
+  /* two glasses of red wine: foot, stem and a bowl about half full */
+  [150,170].forEach(x=>{box(x-3,92,7,1,'#7a8a96');box(x-2,91,5,1,'#c8d8e4');box(x,87,1,4,'#c8d8e4');
+    blob(RR(x-3,78,7,9,2),x-3,78,x+4,87,T('#5a6a78','#a8c0d0','#d4e4ee','#f4fbff'),1);
+    box(x-2,82,5,4,'#8a1c2c');box(x-2,82,5,1,'#b83a4a');box(x-1,86,3,1,'#6a1420');px(x-2,79,'#ffffff');px(x-2,80,'#ffffff')});
 });
+/* each guest's hands rest on the table only once they're sitting down */
+const HANDS=[[[121,'skinA'],[143,'skinA']],[[177,'skinB'],[199,'skinB']]].map(h=>mk(320,180,0,0,()=>h.forEach(([x,k])=>blob(E(x,84,3,2),x-3,82,x+3,86,C[k],1))));
 const FLAMES=[0,1,2].map(f=>mk(8,10,156,70,()=>{blob(E(159.5+(f===2?.5:0),76-(f===1?1:0),1.6,2.6+(f===1?.6:0)),157,72,162,79,T('#c84a10','#f08a20','#ffd040','#fff6c0'),1,false)}));
 
 /* waiter: stand, then two walking frames */
@@ -875,7 +879,7 @@ function draw(){
   const ct=(clock()/1000)%45;/* 15s wander, then 30s away (skipped while the guests' cat visit is on) */
   const cat=reduce?{x:40,y:50,pose:'sit',front:1}:(seated&&!intro&&sec()>=15&&ct<15&&catCycleClear(Math.floor(sec()/45)*45))?catAt(ct):null;
   if(cat&&!cat.front)drawCat(cat);
-  ctx.drawImage(TABLE,0,0);
+  ctx.drawImage(TABLE,0,0);{const t=introT();HANDS.forEach((h,i)=>{if(!(intro&&t<SIT[i]))ctx.drawImage(h,0,0)})}
   ctx.drawImage(FLAMES[reduce?0:frame%3],156,70);
   // plates: after 9 they pile up in wobbly stacks
   sel.forEach((id,i)=>{const slot=i%SLOTS.length,lv=Math.floor(i/SLOTS.length);let [x,y]=SLOTS[slot];
